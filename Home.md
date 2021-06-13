@@ -118,17 +118,17 @@ gunzip annotation/gencode.v24.primary_assembly.annotation.gtf.gz
 ```
 #### Retrieve the gene body coordinates
 ```
-awk '$3=="gene"' annotation/gencode.v24.primary_assembly.annotation.gtf |\
-grep -F "protein_coding" |\
-cut -d ";" -f1 |\
-awk 'BEGIN{OFS="\t"}{print $1, $4, $5, $10, 0, $7, $10}' |\
-sed 's/\"//g' |\
+awk '$3=="gene"' annotation/gencode.v24.primary_assembly.annotation.gtf |
+grep -F "protein_coding" |
+cut -d ";" -f1 |
+awk 'BEGIN{OFS="\t"}{print $1, $4, $5, $10, 0, $7, $10}' |
+sed 's/"//g' |
 awk 'BEGIN{FS=OFS="\t"}$1!="chrM"{$2=($2-1); print $0}' > annotation/gencode.v24.protein.coding.gene_body.bed
 ```
 #### Analyse peak outside gene coordinates:
 ```
-cat analysis/data/bigBed.files/bigBed.peaks.ids.txt |\
-while read filename tissue; do bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.gene_body.bed -v |\
+cat analysis/data/bigBed.files/bigBed.peaks.ids.txt |
+while read filename tissue; do bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.gene_body.bed -v |
 sort > analysis/genes.with.peaks."$tissue".outside_genes.txt
 ```
 #### Get the number of peaks outside the gene bodies
