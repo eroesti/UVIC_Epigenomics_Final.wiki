@@ -1,8 +1,4 @@
 
-
-Task 4. EN‐TEx ATAC‐seq data: downstream analyses
-=================================================
-
 ### Q1: Move to folder ATAC-seq, and create folders to store bigBed data files and peaks analyses files. Make sure the files are organized in a consistent way as done for ChIP-seq.
 
 #### Start the container
