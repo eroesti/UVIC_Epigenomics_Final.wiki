@@ -93,11 +93,28 @@ cat regulatory.elements.starts.tsv | while read element start; do
    python ../bin/get.distance.py ... # to be completed by you; 
 done > regulatoryElements.genes.distances.tsv
 ```
-
+|
+| >regulatoryElements.genes.distances.stomach.tsv
+| >regulatoryElements.genes.distances.sigmoid_colon.tsv
 
 ### Q7: Use R to compute the mean and the median of the distances stored in regulatoryElements.genes.distances.tsv.
 
-
+#### Open R
+```
+R
+```
+#### Load the data using the output of Task 5 as an input
+```
+stomach = read.table("regulatory_elements/regulatoryElements.genes.distances.stomach.tsv", sep="\t")
+sigmoid_colon = read.table("regulatory_elements/regulatoryElements.genes.distances.sigmoid_colon.tsv", sep="\t")
+```
+#### Compute the mean and the median
+```
+mean_stomach = mean(stomach)
+median_stomach = median(stomach)
+mean_colon = mean(sigmoid_colon)
+median_colon = median(sigmoid_colon)
+```
 
 
 
