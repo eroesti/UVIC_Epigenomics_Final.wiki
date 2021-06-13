@@ -125,12 +125,12 @@ awk 'BEGIN{FS=OFS="\t"}$1!="chrM"{$2=($2-1); print $0}' > annotation/gencode.v24
 ```
 cat analysis/data/bigBed.files/bigBed.peaks.ids.txt |
 while read filename tissue; do bedtools intersect -a data/bed.files/"$filename".bed -b annotation/gencode.v24.protein.coding.gene_body.bed -v |
-sort > analysis/genes.with.peaks."$tissue".outside_genes.txt
+sort > analysis/genes.peaks."$tissue".outside_genes.txt
 ```
 #### Get the number of peaks outside the gene bodies
 ```
-cat genes.with.peaks.stomach.outside_genes.txt | wc -l
-cat genes.with.peaks.sigmoid_colon.outside_genes.txt | wc -l
+cat genes.peaks.stomach.outside_genes.txt | wc -l
+cat genes.peaks.sigmoid_colon.outside_genes.txt | wc -l
 ```
 
  
