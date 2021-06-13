@@ -112,7 +112,7 @@ cat genes.peaks.sigmoid_colon.txt | wc -l
 #### Take the complete gencode.v24.primary_assembly.annotation file (download it from [here](https://github.com/bborsari/epigenomics_uvic/wiki/3.2.-EN%E2%80%90TEx-ChIP%E2%80%90seq-data:-downstream-analyses#21-which-gencode-version-do-i-need)
 #### Move it to annotation folder and uncompress it
 ```
-mv gencode.v24.primary_assembly.annotation.gtf.gz /home/me/Epiepigenomics_uvic/ATAC-seq/annotation
+mv gencode.v24.primary_assembly.annotation.gtf.gz /home/me/epigenomics_uvic/ATAC-seq/annotation
 cd /home/me/Epiepigenomics_uvic/ATAC-seq
 gunzip annotation/gencode.v24.primary_assembly.annotation.gtf.gz
 ```
